@@ -1,0 +1,279 @@
+/* diferencial.css */
+:root{
+  --verde:#C6D43B;
+  --rosa:#F48B82;
+  --fundo:#FFF8E6;
+  --ink:#2F3441;
+  --ink-2:#5A6272;
+  --card:#ffffff;
+  --line:#E7E7E7;
+  --shadow:0 10px 24px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--fundo);
+}
+
+/* Topbar */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  background:#fff;
+  border-bottom:3px solid var(--verde);
+  padding:12px 24px;
+}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{width:34px; height:34px}
+.brand-name{font-weight:700; font-size:1.6rem}
+.back{color:var(--rosa); font-weight:600; text-decoration:none}
+.chev{margin-right:6px}
+
+/* Layout helpers */
+.page{padding-bottom:48px}
+.wrap{max-width:1100px; margin:32px auto; padding:0 16px}
+.section-title{
+  font-size:1.6rem; font-weight:700; text-align:center; margin:0 0 6px
+}
+.section-title.with-lines{
+  position:relative; margin-top:10px
+}
+.section-title.with-lines::before,
+.section-title.with-lines::after{
+  content:""; position:absolute; top:50%; width:40%; height:2px;
+  background:var(--verde); opacity:.5
+}
+.section-title.with-lines::before{left:0}
+.section-title.with-lines::after{right:0}
+.section-sub{color:var(--ink-2); text-align:center; margin:4px 0 18px}
+.section-sub.big{font-size:1.1rem}
+
+/* Hero */
+.card-soft{
+  max-width:1100px; margin:24px auto 10px; padding:32px 16px;
+  background:#fff8; border-top:4px solid var(--verde);
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 20px;
+}
+
+.hero-icon{
+  width:130px; height:130px; margin:4px auto 8px;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.08))
+}
+.hero-icon svg{width:100%; height:100%}
+.hero-title{font-size:1.5rem; font-weight:600; margin:6px 0}
+.hero-sub{color:var(--ink-2); margin:2px 0 18px}
+.btn-cta{
+  display:inline-block; padding:12px 18px; border-radius:999px;
+  background:linear-gradient(135deg,var(--rosa),var(--verde));
+  color:#fff; text-decoration:none; font-weight:700; box-shadow:var(--shadow)
+}
+
+/* Panels and cards */
+.panel{
+  background:var(--card);
+  border:2px solid var(--rosa);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+.panel.alt{border-color:var(--verde)}
+.panel.soft{background:#fffffe}
+.panel-head{padding:6px 10px 18px; text-align:center}
+.panel-head.split{display:flex; flex-direction:column; gap:6px}
+.panel-head h2{margin:0; font-size:1.3rem}
+.panel-head .sub{color:var(--ink-2); margin:6px 0 0}
+.icon-trophy,.icon-people{font-size:22px}
+
+/* Rank list */
+.rank{list-style:none; margin:0; padding:10px}
+.rank-item{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  gap:14px; padding:18px; border:2px solid #F0EFEA; border-radius:16px;
+  background:#FFFAF0; margin-bottom:14px
+}
+.rank-item:nth-child(2){background:#F6F7FA}
+.rank-item:nth-child(3){background:#FFF4EC}
+.rank-item.gold{border-color:#F7D774}
+.rank-item.silver{border-color:#C9CFDB}
+.rank-item.bronze{border-color:#F1B37A}
+.medal{
+  width:64px; height:64px; display:grid; place-items:center;
+  border-radius:50%; background:#FFC02E; color:#fff; font-weight:800; font-size:1.2rem;
+  box-shadow:var(--shadow)
+}
+.medal.lime{background:var(--verde); color:#2a2a2a; font-weight:700}
+.who .name{font-weight:700}
+.meta{color:var(--ink-2); font-size:.96rem}
+.meta.light{opacity:.9}
+.crown{margin-left:4px}
+.xp{color:#9EB33B; font-weight:700; font-size:1.15rem}
+
+/* ONGs */
+.orgs{list-style:none; margin:0; padding:10px}
+.org-item{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  gap:14px; padding:18px; border:2px solid #EEF3D0; border-radius:16px;
+  background:#FFFAEE; margin-bottom:12px
+}
+.badge{
+  width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+  background:var(--verde); color:#2a2a2a; font-weight:800
+}
+.count{display:flex; flex-direction:column; align-items:flex-end}
+.count .num{color:#F08A80; font-size:1.4rem; font-weight:700; line-height:1}
+.count .lbl{color:var(--ink-2); font-size:.9rem}
+
+/* Conquistas Recentes */
+.grid{display:grid; gap:18px}
+.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards-2.biggap{gap:22px}
+.card{
+  background:#fff; border-radius:18px; border:2px solid #F1E8D8;
+  padding:20px; box-shadow:var(--shadow); text-align:center
+}
+.avatar{
+  width:84px; height:84px; margin:0 auto 8px; border-radius:50%;
+  display:grid; place-items:center; font-weight:700; font-size:1.6rem; color:#fff;
+}
+.grad{background:linear-gradient(135deg,var(--rosa),var(--verde))}
+.card-title{margin:4px 0 6px}
+.badge-line{display:flex; justify-content:center; align-items:center; gap:8px; margin:6px 0}
+.badge-ico{font-size:20px}
+.pill{
+  background:var(--verde); color:#2a2a2a; font-weight:700;
+  padding:6px 12px; border-radius:999px; display:inline-block
+}
+.pet{color:#F08A80; font-weight:600; margin-top:6px}
+
+/* Selos */
+.spec .dot{
+  width:64px; height:64px; border-radius:50%; margin:0 auto 8px;
+  box-shadow:var(--shadow); background:#ddd
+}
+.dot.rose{background:#F48B82}
+.dot.lime{background:#C6D43B}
+.spec.span2{grid-column:span 2}
+.light{color:var(--ink-2)}
+
+/* XP grid */
+.xp-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:14px
+}
+.xp-row{
+  display:flex; justify-content:space-between; align-items:center;
+  background:#FFFAEE; border:2px solid #EEF3D0; padding:14px 16px; border-radius:14px
+}
+.xp-row span:first-child{font-weight:600}
+.xp-row .chip{
+  background:var(--verde); color:#2a2a2a; padding:6px 10px; border-radius:999px; font-weight:800
+}
+.xp-row.span2{grid-column:span 2}
+
+/* Tiers */
+.tiers{grid-template-columns:repeat(2,1fr); gap:16px}
+.tier{
+  background:#fff; border:2px solid #EFE7D6; border-radius:18px; padding:18px; text-align:center; box-shadow:var(--shadow)
+}
+.tier-ico{
+  width:68px; height:68px; border-radius:50%; display:grid; place-items:center;
+  margin:0 auto 8px; background:#ECEFF3; font-size:22px
+}
+.tier-ico.lime{background:#DDE9A4}
+.tier-ico.rose{background:#F9B6B0}
+.tier-ico.yellow{background:#FFE29A}
+
+/* Footer */
+.foot{max-width:1100px; margin:28px auto 0; padding:12px 16px; text-align:center; color:var(--ink-2)}
+
+/* Utilities */
+.card-soft{border-radius:18px}
+.panel .left{display:flex; align-items:center; gap:8px}
+
+/* Responsive */
+@media (max-width:900px){
+  .cards-2,.tiers{grid-template-columns:1fr}
+  .spec.span2{grid-column:span 1}
+  .xp-grid{grid-template-columns:1fr}
+}
+.hero-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+/* === Fix: centralizar hero === */
+section.hero{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center;
+  text-align:center !important;
+  gap:10px;
+  padding:40px 20px;
+}
+.hero .hero-icon{ margin:0 auto 10px; }
+.hero .hero-title,
+.hero .hero-sub{ width:100%; max-width:1100px; margin:0 auto; text-align:center; }
+.hero .btn-cta{ align-self:center; }
+.hero .hero-icon svg{ width:140px; height:140px; }
+
+/* CENTRALIZAR A HERO DE FORMA FORÇADA */
+.hero.card-soft{
+  display:grid !important;
+  place-items:center !important;   /* centraliza ícone, título, sub e botão */
+  text-align:center !important;
+  padding:40px 20px;
+}
+
+.hero .hero-icon{ margin:0 0 10px 0; }
+.hero .hero-icon svg{ width:140px; height:140px; }
+
+.hero .hero-title,
+.hero .hero-sub{
+  margin:0 auto;                   /* impede alinhamento à esquerda herdado */
+  max-width:1100px;
+  text-align:center !important;
+}
+
+.hero .btn-cta{ margin:10px auto 0 auto; }
+
+/* CENTRALIZAÇÃO FINAL DA HERO */
+.hero.card-soft {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px 20px;
+  background: #fff8;
+  border-top: 4px solid var(--verde);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.hero-icon {
+  margin: 0 auto 12px auto !important;
+}
+
+.hero-title,
+.hero-sub {
+  text-align: center !important;
+  width: 100%;
+}
+
+.btn-cta {
+  margin: 16px auto 0 auto !important;
+}

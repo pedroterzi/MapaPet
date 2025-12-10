@@ -1,0 +1,301 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MapaPet — Cadastro</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cadastro_pet.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 58s-26-15.5-26-33C6 14.7 13.6 8 22 8c4.4 0 8.2 2 10 5 1.8-3 5.6-5 10-5 8.4 0 16 6.7 16 17 0 17.5-26 33-26 33z"
+            fill="#F48B82"/>
+      <ellipse cx="32" cy="41" rx="9" ry="7" fill="#C6D43B"/>
+      <circle cx="22.5" cy="31" r="3.5" fill="#C6D43B"/>
+      <circle cx="29"   cy="27.5" r="3.5" fill="#C6D43B"/>
+      <circle cx="35"   cy="27.5" r="3.5" fill="#C6D43B"/>
+      <circle cx="41.5" cy="31" r="3.5" fill="#C6D43B"/>
+    </svg>
+    <span class="brand">MapaPet</span>
+  </div>
+
+  <a class="back" href="{% url 'conta_logada' %}"><span aria-hidden="true">←</span> Voltar</a>
+</header>
+
+<!-- Banner -->
+<section class="banner">
+    <h1>Cadastre seu Pet</h1>
+    <p>Ajude um animal a encontrar um lar cheio de amor</p>
+</section>
+
+<main class="container">
+
+{% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- FORM COMEÇA AQUI -->
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- ÚNICO BLOCO: PET + FOTOS -->
+    <section class="card">
+      <h2>Informações do Pet</h2>
+
+      <!-- UPLOADER DE FOTOS -->
+      <div class="field full">
+        <label>Fotos do Pet</label>
+
+        <label class="uploader" id="uploader">
+          <div class="upload-icon">⬆</div>
+          <div class="upload-text">
+            Clique para adicionar fotos<br>
+            <small>PNG, JPG até 10MB</small>
+          </div>
+
+          <input
+              type="file"
+              id="input-fotos"
+              name="fotos"
+              accept="image/*"
+              multiple
+              style="display:none">
+
+          <!-- PREVIEW DENTRO DA CAIXA -->
+          <div id="preview" class="preview-container"></div>
+        </label>
+      </div>
+
+      <div class="grid-2">
+
+        <div class="field">
+          <label>Nome do Pet</label>
+          <input type="text"
+                 name="nome_pet"
+                 placeholder="Ex: Rex, Bella, Thor..."
+                 value="{{ old.nome_pet }}"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Raça</label>
+          <input type="text"
+                 name="raca"
+                 placeholder="Ex: Labrador, SRD, Poodle..."
+                 value="{{ old.raca }}"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Idade</label>
+          <div class="select">
+            <select name="idade">
+              <option value="">Selecione a idade</option>
+              <option {% if old.idade == "Filhote" %}selected{% endif %}>Filhote</option>
+              <option {% if old.idade == "Adulto" %}selected{% endif %}>Adulto</option>
+              <option {% if old.idade == "Idoso" %}selected{% endif %}>Idoso</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Porte</label>
+          <div class="select">
+            <select name="porte">
+              <option value="">Selecione o porte</option>
+              <option {% if old.porte == "Pequeno" %}selected{% endif %}>Pequeno</option>
+              <option {% if old.porte == "Médio" %}selected{% endif %}>Médio</option>
+              <option {% if old.porte == "Grande" %}selected{% endif %}>Grande</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Sexo</label>
+          <div class="select">
+            <select name="sexo">
+              <option value="">Selecione</option>
+              <option {% if old.sexo == "Macho" %}selected{% endif %}>Macho</option>
+              <option {% if old.sexo == "Fêmea" %}selected{% endif %}>Fêmea</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Vacinado?</label>
+          <div class="select">
+            <select name="vacinado">
+              <option value="">Selecione</option>
+              <option {% if old.vacinado == "Sim" %}selected{% endif %}>Sim</option>
+              <option {% if old.vacinado == "Não" %}selected{% endif %}>Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Castrado?</label>
+          <div class="select">
+            <select name="castrado">
+              <option value="">Selecione</option>
+              <option {% if old.castrado == "Sim" %}selected{% endif %}>Sim</option>
+              <option {% if old.castrado == "Não" %}selected{% endif %}>Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Vermifugado?</label>
+          <div class="select">
+            <select name="vermifugado">
+              <option value="">Selecione</option>
+              <option {% if old.vermifugado == "Sim" %}selected{% endif %}>Sim</option>
+              <option {% if old.vermifugado == "Não" %}selected{% endif %}>Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Estado</label>
+          <div class="select">
+            <select name="localizacao">
+              <option value="">Selecione o estado</option>
+              <option value="AC" {% if old.localizacao == "AC" %}selected{% endif %}>Acre</option>
+              <option value="AL" {% if old.localizacao == "AL" %}selected{% endif %}>Alagoas</option>
+              <option value="AP" {% if old.localizacao == "AP" %}selected{% endif %}>Amapá</option>
+              <option value="AM" {% if old.localizacao == "AM" %}selected{% endif %}>Amazonas</option>
+              <option value="BA" {% if old.localizacao == "BA" %}selected{% endif %}>Bahia</option>
+              <option value="CE" {% if old.localizacao == "CE" %}selected{% endif %}>Ceará</option>
+              <option value="DF" {% if old.localizacao == "DF" %}selected{% endif %}>Distrito Federal</option>
+              <option value="ES" {% if old.localizacao == "ES" %}selected{% endif %}>Espírito Santo</option>
+              <option value="GO" {% if old.localizacao == "GO" %}selected{% endif %}>Goiás</option>
+              <option value="MA" {% if old.localizacao == "MA" %}selected{% endif %}>Maranhão</option>
+              <option value="MT" {% if old.localizacao == "MT" %}selected{% endif %}>Mato Grosso</option>
+              <option value="MS" {% if old.localizacao == "MS" %}selected{% endif %}>Mato Grosso do Sul</option>
+              <option value="MG" {% if old.localizacao == "MG" %}selected{% endif %}>Minas Gerais</option>
+              <option value="PA" {% if old.localizacao == "PA" %}selected{% endif %}>Pará</option>
+              <option value="PB" {% if old.localizacao == "PB" %}selected{% endif %}>Paraíba</option>
+              <option value="PR" {% if old.localizacao == "PR" %}selected{% endif %}>Paraná</option>
+              <option value="PE" {% if old.localizacao == "PE" %}selected{% endif %}>Pernambuco</option>
+              <option value="PI" {% if old.localizacao == "PI" %}selected{% endif %}>Piauí</option>
+              <option value="RJ" {% if old.localizacao == "RJ" %}selected{% endif %}>Rio de Janeiro</option>
+              <option value="RN" {% if old.localizacao == "RN" %}selected{% endif %}>Rio Grande do Norte</option>
+              <option value="RS" {% if old.localizacao == "RS" %}selected{% endif %}>Rio Grande do Sul</option>
+              <option value="RO" {% if old.localizacao == "RO" %}selected{% endif %}>Rondônia</option>
+              <option value="RR" {% if old.localizacao == "RR" %}selected{% endif %}>Roraima</option>
+              <option value="SC" {% if old.localizacao == "SC" %}selected{% endif %}>Santa Catarina</option>
+              <option value="SP" {% if old.localizacao == "SP" %}selected{% endif %}>São Paulo</option>
+              <option value="SE" {% if old.localizacao == "SE" %}selected{% endif %}>Sergipe</option>
+              <option value="TO" {% if old.localizacao == "TO" %}selected{% endif %}>Tocantins</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label>Temperamento</label>
+        <textarea name="temperamento"
+                  rows="3"
+                  placeholder="Ex: dócil, ativo, brincalhão...">{{ old.temperamento }}</textarea>
+      </div>
+
+      <div class="field">
+        <label>Descrição</label>
+        <textarea name="descricao"
+                  rows="4"
+                  placeholder="Conte mais sobre o pet...">{{ old.descricao }}</textarea>
+      </div>
+
+      <div class="actions">
+        <a href="{% url 'conta_logada' %}" class="btn btn-ghost">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Cadastrar Pet</button>
+      </div>
+
+    </section>
+</form>
+<!-- FORM TERMINA AQUI -->
+
+
+{% if recentes %}
+<section class="card">
+  <h2>Pets cadastrados recentemente</h2>
+
+  <div class="grid-3 recent-pets">
+    {% for pet in recentes %}
+      <article class="pet-card">
+        <div class="pet-thumb">
+          {% if pet.fotos.all %}
+          {% with foto_principal=pet.fotos.all|first %}
+            <img src="{{ foto_principal.imagem.url }}" alt="Foto de {{ pet.nome_pet }}">
+          {% endwith %}
+        {% endif %}
+        </div>
+        <div class="pet-info">
+          <h3>{{ pet.nome_pet }}</h3>
+          <p>{{ pet.raca }} · {{ pet.idade }} · {{ pet.porte }}</p>
+          <p class="pet-org">{{ pet.usuario.first_name }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+</main>
+
+<!-- SCRIPT DO PREVIEW -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const uploader = document.getElementById("uploader");
+    const fileInput = document.getElementById("input-fotos");
+    const preview = document.getElementById("preview");
+
+    // clicar na área abre o seletor
+    uploader.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    // quando selecionar arquivos → mostrar miniaturas
+    fileInput.addEventListener("change", () => {
+        preview.innerHTML = "";
+
+        const files = Array.from(fileInput.files);
+
+        files.forEach(file => {
+            if (!file.type.startsWith("image/")) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = document.createElement("img");
+                img.src = e.target.result;
+
+                // força tamanho de miniatura (backup do CSS)
+                img.style.width = "120px";
+                img.style.height = "120px";
+                img.style.objectFit = "cover";
+                img.style.borderRadius = "12px";
+
+                img.classList.add("preview-thumb");
+                preview.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+});
+</script>
+
+</body>
+</html>

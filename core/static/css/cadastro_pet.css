@@ -1,0 +1,156 @@
+/* cadastro_pet.css - Estilos específicos para cadastro_pet.html */
+
+/* Topbar */
+.topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px 0 24px;
+  background:var(--fundo);
+  border-bottom:4px solid var(--verde);
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:28px}
+.heart{font-size:26px;filter:hue-rotate(65deg) saturate(1.2)}
+.brand{letter-spacing:.2px}
+.back{
+  color:#ED8E7E;
+  text-decoration:none;
+  font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* Banner */
+.banner{
+  text-align:center;
+  padding:28px 16px 36px;
+  background:var(--fundo);
+}
+.banner h1{margin:0 0 8px 0;font-size:36px}
+.banner p{margin:0;color:var(--muted);font-size:18px}
+
+/* Layout */
+.container{
+  max-width:1120px;
+  margin:0 auto 56px;
+  padding:0 16px 32px;
+}
+.card{
+  background:var(--white);
+  border:1px solid #EFEFF3;
+  box-shadow:0 2px 14px rgba(27,39,51,.06);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:20px;
+}
+.card h2{margin:0 0 16px 0;font-size:22px}
+
+/* Fields */
+.field{margin-bottom:16px}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:8px}
+input, select, textarea{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid var(--stroke);
+  border-radius:12px;
+  background:#F7F8FA;
+  outline:none;
+  font:inherit;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:#cfd3da;
+  background:#fff;
+}
+
+/* Select wrapper */
+.select{position:relative}
+.select select{
+  appearance:none;
+  background:#F7F8FA url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%236B7785"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 12px center;
+}
+
+/* Grid */
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px 18px;
+}
+@media (max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+}
+
+/* Uploader */
+.uploader{
+  width:100%;
+  min-height:180px;
+  padding:28px 16px;
+  border:2px dashed #F48B82;
+  border-radius:14px;
+  background:#fff;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--muted);
+  cursor:pointer;
+}
+.upload-icon{font-size:32px;line-height:1}
+.upload-text small{color:var(--muted)}
+
+/* Actions */
+.actions{
+  display:flex;
+  gap:18px;
+  justify-content:space-between;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:16px 22px;
+  border-radius:12px;
+  font-weight:700;
+  border:2px solid transparent;
+  cursor:pointer;
+}
+.btn-ghost{
+  background:#fff;
+  color:#7F8A13;
+  border-color:var(--verde);
+}
+.btn-primary{
+  background:var(--rosa);
+  color:#fff;
+}
+
+/* Logo no topo */
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Preview das fotos do cadastro de pet */
+.preview-container {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Garante que qualquer imagem dentro do preview fique pequena */
+.preview-container img,
+.preview-thumb {
+    width: 120px;          /* tamanho da miniatura */
+    height: 120px;
+    object-fit: cover;     /* recorta sem distorcer */
+    border-radius: 12px;
+    border: 2px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    background-color: #fff;
+    display: block;
+}
+

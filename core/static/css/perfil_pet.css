@@ -1,0 +1,244 @@
+/* perfil_pet.css - Estilos específicos para perfil_pet.html */
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #fdf8ef;
+  color: #1e2a3a;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #1e2a3a;
+}
+
+.logo img {
+  width: 35px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #1e2a3a;
+  margin-left: 1rem;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #f27e7e;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.perfil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.foto img {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+  height: 400px;
+}
+
+.detalhes h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #1e2a3a;
+}
+
+.idade {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.info-pet p {
+  margin: 0.5rem 0;
+}
+
+.saude, .sobre {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.saude h2, .sobre h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #1e2a3a;
+}
+
+.saude ul {
+  list-style: none;
+  padding: 0;
+}
+
+.saude li {
+  padding: 0.5rem 0;
+  color: #444;
+}
+
+.saude li:before {
+  content: "✓ ";
+  color: #c6e24c;
+  font-weight: bold;
+}
+
+.acoes {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.botao1, .botao2 {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao1 {
+  background-color: #c6e24c;
+  color: #1e2a3a;
+}
+
+.botao1:hover {
+  background-color: #b1d63d;
+}
+
+.botao2 {
+  background-color: #f27e7e;
+  color: white;
+}
+
+.botao2:hover {
+  background-color: #e66d6d;
+}
+
+.botao-excluir {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  background-color: #dc3545;
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.botao-excluir:hover {
+  background-color: #c82333;
+}
+
+.form-contato {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 0.8rem;
+}
+
+.form-contato h3 {
+  margin-bottom: 1rem;
+  color: #1e2a3a;
+}
+
+.form-contato label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #1e2a3a;
+}
+
+.form-contato input,
+.form-contato textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+  font-family: inherit;
+}
+
+.form-contato button {
+  margin-top: 1rem;
+  padding: 0.8rem 2rem;
+  background-color: #f27e7e;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-contato button:hover {
+  background-color: #e66d6d;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  background-color: #fff;
+  margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+  .perfil {
+    grid-template-columns: 1fr;
+  }
+}
+
+.messages {
+  margin: 1rem 0;
+}
+
+.alert {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.alert.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.field-error {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.field-error ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+

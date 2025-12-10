@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato - MapaPet</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background-color: #fffaf3;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #fef7f0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* === LOGO ESTILO PADRÃO === */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+      font-size: 1.4rem;
+      color: #1e2a3a;
+    }
+
+    .logo img {
+      width: 35px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #24305e;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #24305e;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #f76c6c;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #24305e;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #24305e;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #f76c6c;
+    }
+
+    button {
+      background-color: #f76c6c;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff8e8e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background-color: #fef7f0;
+      color: #444;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+      }
+
+      main {
+        margin: 20px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="c:\Users\pedro\Downloads\Captura de tela 2025-10-16 190239-Photoroom.png" alt="logo">
+      <span>MapaPet</span>
+    </div>
+    <nav>
+      <a href="{% url 'pagina_inicial' %}">Início</a>
+      <a href="{% url 'sobre' %}">Sobre</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'cadastrar_pet' %}" class="btn-cadastrar">Cadastre seu pet</a>
+      {% else %}
+        <a href="{% url 'login' %}">Entrar</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    <h2>Entre em Contato com um Centro de Adoção</h2>
+    <p>Preencha o formulário abaixo para enviar uma mensagem diretamente a um centro de adoção parceiro.</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+
+      <label for="centro">Selecione o centro de adoção</label>
+      <select id="centro" name="centro" required>
+        <option value="">Escolha um centro</option>
+        {% for usuario_ong in usuarios_ong %}
+          <option value="{{ usuario_ong.id }}">{{ usuario_ong.first_name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem..." required></textarea>
+
+      <button type="submit">Enviar Mensagem</button>
+    </form>
+  </main>
+
+  <footer>
+    © 2025 MapaPet — Conectando pessoas e centros de adoção.
+  </footer>
+</body>
+</html>
+
+
+

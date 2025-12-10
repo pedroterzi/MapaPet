@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel | Centro de Adoção - MapaPet</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/minhaConta.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>🐾</span>
+      <h1>MapaPet</h1>
+    </div>
+    <div class="botoes-topo">
+      <a href="{% url 'pagina_inicial' %}" class="btn-verde">Início</a>
+      <a href="{% url 'logout' %}" class="btn-verde">Sair</a>
+    </div>
+  </header>
+
+  <main>
+    <br>
+    <br>
+    <h2>Bem-vindo(a), {{ usuario.first_name }}!</h2>
+    <p>Gerencie seus pets e acompanhe os interessados em adoção.</p>
+    {% if mensagens_nao_lidas > 0 %}
+      <p style="color: #f27e7e; font-weight: bold;">Você tem {{ mensagens_nao_lidas }} mensagem(ns) não lida(s)</p>
+    {% endif %}
+    <br>
+    <br>
+
+
+    <section class="painel">
+      <div class="card">
+        <h3>Meus pets</h3>
+        <p>Veja e edite os pets cadastrados.</p>
+        <a href="{% url 'meus_pets' %}" class="btn-rosa">Ver pets</a>
+      </div>
+
+      <div class="card">
+        <h3>Adicionar novo pet</h3>
+        <p>Cadastre um novo pet disponível para adoção.</p>
+        <a href="{% url 'cadastrar_pet' %}" class="btn-rosa">Adicionar</a>
+      </div>
+
+      <div class="card">
+        <h3>Mensagens</h3>
+        <p>Veja quem demonstrou interesse em adotar.</p>
+        <a href="{% url 'mensagens' %}" class="btn-rosa">Abrir</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodapé">
+    <small>MapaPet: encontre o amor perto de você</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* perfil_pet_exemplo.css - Estilos para Perfil_Pet1.html, Perfil_Pet2.html, Perfil_Pet3.html */
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #1e2a3a;
+}
+
+.marca img {
+  width: 35px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.perfil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.foto img {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+  height: 400px;
+}
+
+.detalhes h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #1e2a3a;
+}
+
+.idade {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.info-pet p {
+  margin: 0.5rem 0;
+}
+
+.saude, .sobre {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.saude h2, .sobre h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #1e2a3a;
+}
+
+.saude ul {
+  list-style: none;
+  padding: 0;
+}
+
+.saude li {
+  padding: 0.5rem 0;
+  color: #444;
+}
+
+.saude li:before {
+  content: "✓ ";
+  color: #c6e24c;
+  font-weight: bold;
+}
+
+.acoes {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.botao1, .botao2 {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao1 {
+  background-color: #c6e24c;
+  color: #1e2a3a;
+}
+
+.botao1:hover {
+  background-color: #b1d63d;
+}
+
+.botao2 {
+  background-color: #f27e7e;
+  color: white;
+}
+
+.botao2:hover {
+  background-color: #e66d6d;
+}
+
+.rodape {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  background-color: #fff;
+  margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+  .perfil {
+    grid-template-columns: 1fr;
+  }
+}
+

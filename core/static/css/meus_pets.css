@@ -1,0 +1,105 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #FFF8E6;
+    margin: 0;
+    color: #333;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 35px;
+    height: 35px;
+}
+
+.botoes-topo {
+    position: absolute;
+    right: 30px;
+}
+
+.btn-verde {
+    background: #C6D43B;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    padding: 30px;
+    text-align: center;
+}
+
+
+.lista-pets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card-pet {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.card-pet h3 {
+    margin-top: 0;
+}
+
+.btn-rosa {
+    background: #F48B82;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botoes-card {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-excluir {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.btn-excluir:hover {
+    background: #c82333;
+}
+
+.rodape {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: 40px;
+}

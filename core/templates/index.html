@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MapaPet — Cadastro</title>
+
+  <!-- AQUI: caminho simples, sem Django -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cadastro_pet.css' %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+
+  <!-- Top bar -->
+<header class="topbar">
+  <div class="logo">
+    <!-- Coração com patinha (rosa #F48B82, verde #C6D43B) -->
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <!-- coração -->
+      <path d="M32 58s-26-15.5-26-33C6 14.7 13.6 8 22 8c4.4 0 8.2 2 10 5 1.8-3 5.6-5 10-5 8.4 0 16 6.7 16 17 0 17.5-26 33-26 33z"
+            fill="#F48B82"/>
+      <!-- almofada central da pata -->
+      <ellipse cx="32" cy="41" rx="9" ry="7" fill="#C6D43B"/>
+      <!-- dedos -->
+      <circle cx="22.5" cy="31" r="3.5" fill="#C6D43B"/>
+      <circle cx="29"   cy="27.5" r="3.5" fill="#C6D43B"/>
+      <circle cx="35"   cy="27.5" r="3.5" fill="#C6D43B"/>
+      <circle cx="41.5" cy="31" r="3.5" fill="#C6D43B"/>
+    </svg>
+    <span class="brand">MapaPet</span>
+  </div>
+
+
+  <a class="back" href="#"><span aria-hidden="true">←</span> Voltar</a>
+</header>
+
+
+  <!-- Banner -->
+  <section class="banner">
+    <h1>Cadastre seu Pet</h1>
+    <p>Ajude um animal a encontrar um lar cheio de amor</p>
+  </section>
+
+
+  <main class="container">
+   
+
+
+
+
+    <!-- Informações da organização -->
+    <section class="card">
+      <h2>Informações da Organização</h2>
+      <div class="grid-2">
+        <div class="field full">
+          <label>Nome</label>
+<input type="text" placeholder="Digite o nome" />
+
+
+        </div>
+        <div class="field full">
+          <label>Contato</label>
+          <input type="text" placeholder="(00) 00000-0000" />
+        </div>
+        <div class="field full">
+          <label>Endereço</label>
+          <input type="text" placeholder="Rua, número, bairro, cidade" />
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Fotos -->
+    <section class="card">
+      <h2>Fotos do Pet</h2>
+      <button class="uploader" type="button">
+        <div class="upload-icon">⬆</div>
+        <div class="upload-text">
+          Clique para adicionar fotos<br />
+          <small>PNG, JPG até 10MB</small>
+        </div>
+      </button>
+    </section>
+
+
+    <!-- Informações do Pet -->
+    <section class="card">
+      <h2>Informações do Pet</h2>
+
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Nome do Pet</label>
+          <input type="text" placeholder="Ex: Rex, Bella, Thor..." />
+        </div>
+        <div class="field">
+          <label>Raça</label>
+          <input type="text" placeholder="Ex: Labrador, SRD, Poodle..." />
+        </div>
+
+
+        <div class="field">
+          <label>Idade</label>
+          <div class="select">
+            <select>
+              <option>Selecione a idade</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <label>Porte</label>
+          <div class="select">
+            <select>
+              <option>Selecione o porte</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <label>Sexo</label>
+          <div class="select">
+            <select>
+              <option>Selecione o sexo</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <label>Vacinado?</label>
+          <div class="select">
+            <select>
+              <option>Selecione</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <label>Castrado?</label>
+          <div class="select">
+            <select>
+              <option>Selecione</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="field">
+        <label class="legend">Temperamento</label>
+        <p class="hint">Selecione as características do pet</p>
+        <div class="chips">
+          <button type="button" class="chip">Calmo</button>
+          <button type="button" class="chip">Brincalhão</button>
+          <button type="button" class="chip active">Dócil</button>
+          <button type="button" class="chip">Protetor</button>
+          <button type="button" class="chip">Sociável</button>
+          <button type="button" class="chip">Independente</button>
+          <button type="button" class="chip">Carinhoso</button>
+          <button type="button" class="chip">Ativo</button>
+        </div>
+      </div>
+
+
+      <div class="field">
+        <label>Descrição</label>
+        <textarea rows="4" placeholder="Conte mais sobre o pet: história, personalidade, necessidades especiais..."></textarea>
+      </div>
+
+
+      <div class="actions">
+        <button class="btn btn-ghost">Cancelar</button>
+        <button class="btn btn-primary">Cadastrar Pet</button>
+      </div>
+
+
+    </section>
+  </main>
+

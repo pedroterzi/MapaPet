@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - MapaPet</title>
+  
+  <link rel="stylesheet" href="{% static 'css/cadastro.css' %}">
+</head>
+<body>
+  <header>
+    <div href="{% url 'pagina_inicial' %}" class="logo">
+      <a href="{% url 'pagina_inicial' %}" >🐾</a>
+      <a href="{% url 'pagina_inicial' %}"><h1>MapaPet</h1></a>
+    </div>
+    <nav style="display: flex; gap: 1rem;">
+      <a href="{% url 'pagina_inicial' %}">Início</a>
+      <a href="{% url 'login' %}">Já tem conta? Entrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Cadastre-se</h2>
+    <br>
+
+    {% if messages %}
+      <div class="errors">
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      
+      <label>Tipo de cadastro</label>
+      {{ form.tipo }}
+
+      <label>Nome</label>
+      {{ form.nome }}
+
+      <label>E-mail</label>
+      {{ form.email }}
+
+      <label>Telefone</label>
+      {{ form.telefone }}
+
+      <label>Localização</label>
+      {{ form.localizacao }}
+
+      <label>Senha</label>
+      {{ form.password1 }}
+
+      <label>Confirmar senha</label>
+      {{ form.password2 }}
+
+      <div class="termos">
+        {{ form.termos }}
+        <span>Concordo com os termos de uso</span>
+      </div>
+
+      <br>
+
+      <button type="submit" class="btn-rosa">Cadastrar</button>
+    </form>
+
+    {% if form.errors %}
+      <div class="errors">
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </main>
+
+  <footer class="rodapé">
+    <small>MapaPet: encontre o amor perto de você</small>
+  </footer>
+
+</body>
+</html>

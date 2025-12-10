@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pets | MapaPet</title>
+    <link rel="stylesheet" href="{% static 'css/meus_pets.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{% static 'logo.png' %}" alt="Logo MapaPet">
+        <h1>MapaPet</h1>
+    </div>
+
+    <div class="botoes-topo">
+        <a href="{% url 'conta_logada' %}" class="btn-verde">Voltar</a>
+    </div>
+</header>
+
+<main>
+    <h2>Meus Pets</h2>
+    <p>Veja os pets que você cadastrou.</p>
+
+    {% if messages %}
+      <div class="messages" style="margin: 20px 0; padding: 15px; background: #d4edda; color: #155724; border-radius: 8px;">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <section class="lista-pets">
+        {% for pet in pets %}
+        <div class="card-pet">
+            {% if pet.fotos.all %}
+              {% with foto_principal=pet.fotos.all|first %}
+                <img src="{{ foto_principal.imagem.url }}" alt="{{ pet.nome_pet }}" style="width: 200px; height: 200px; object-fit: cover; border-radius: 0.5rem;">
+              {% endwith %}
+            {% endif %}
+            <h3>{{ pet.nome_pet }}</h3>
+            <p><strong>Raça:</strong> {{ pet.raca }}</p>
+            <p><strong>Idade:</strong> {{ pet.idade }}</p>
+            <p><strong>Porte:</strong> {{ pet.porte }}</p>
+            <p><strong>Localização:</strong> {% if pet.localizacao %}{{ pet.get_localizacao_display }}{% else %}Não informado{% endif %}</p>
+            <p><strong>Status:</strong> 
+              {% if pet.disponivel %}
+                <span style="color: green;">Disponível</span>
+              {% else %}
+                <span style="color: orange;">Indisponível</span>
+              {% endif %}
+            </p>
+            <p class="descricao">{{ pet.descricao|truncatewords:20|default:"Sem descrição" }}</p>
+            <div class="botoes-card">
+                <a href="{% url 'perfil_pet' pet.id %}" class="btn-rosa">Ver detalhes</a>
+                <a href="{% url 'deletar_pet' pet.id %}" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir {{ pet.nome_pet }}? Esta ação não pode ser desfeita.');">Excluir</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>Nenhum pet cadastrado ainda. <a href="{% url 'cadastrar_pet' %}">Cadastre seu primeiro pet!</a></p>
+        {% endfor %}
+    </section>
+</main>
+
+<footer class="rodape">
+    <small>MapaPet — conectando lares ao amor</small>
+</footer>
+
+</body>
+</html>

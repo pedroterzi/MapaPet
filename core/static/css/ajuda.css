@@ -1,0 +1,228 @@
+:root {
+  --verde: #C6D43B;
+  --rosa: #F48B82;
+  --fundo: #FFF8E6;
+  --texto: #2F3440;
+  --branco: #ffffff;
+  --shadow: 0 10px 40px rgba(0, 0, 0, .10);
+  --radius: 18px;
+  --radius-lg: 22px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* Container base */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.topbar { background:#fff; border-bottom:3px solid #C6D43B; }
+.topbar-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px;
+}
+.brand-wrap { display:flex; align-items:center; gap:12px; }
+
+/* Logo */
+.logo-mark { width:40px; height:40px; display:block; }
+
+/* Texto e link */
+.brand { font-weight:700; font-size:1.35rem; color:#2F3440; }
+.back  { color:#F48B82; font-weight:600; text-decoration:none; }
+
+
+/* Hero */
+.hero {
+  padding: 52px 0;
+  background: linear-gradient(180deg, #fff 0%, var(--fundo) 100%);
+  text-align: center;
+}
+
+.hero .icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--rosa);
+  display: grid;
+  place-items: center;
+}
+
+.hero .icon svg {
+  width: 40px;
+  height: 40px;
+  fill: #fff;
+}
+
+.hero h1 {
+  font-size: 1.6rem;
+  margin: 6px 0 12px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Painel PIX */
+.panel {
+  background: #fff;
+  border: 2px solid var(--rosa);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.pix h2,
+.benefits h2 {
+  text-align: center;
+  color: var(--texto);
+}
+
+.pix .lead {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--texto);
+}
+
+.pix-box {
+  background: var(--fundo);
+  border: 3px solid var(--verde);
+  border-radius: 16px;
+  padding: 22px 24px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pix-label {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.pix-key {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--rosa);
+}
+
+.copy {
+  background: var(--verde);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.copy:hover {
+  background: #b7c83a;
+}
+
+.hint {
+  margin-top: 12px;
+  opacity: 0.85;
+}
+
+/* Benefícios */
+.benefits {
+  padding: 56px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+  padding: 26px;
+  text-align: center;
+}
+
+.card .ic {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(246, 137, 130, .15);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+}
+
+/* Agradecimento */
+.thanks {
+  padding: 40px 0 56px 0;
+}
+
+.thanks .panel {
+  border-color: var(--verde);
+  text-align: center;
+}
+
+.thanks h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.thanks .quote {
+  margin-top: 20px;
+  text-align: center;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Rodapé */
+footer {
+  background: #fff;
+  border-top: 3px solid var(--verde);
+  text-align: center;
+  padding: 28px 0;
+  font-size: 0.9rem;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .pix-key {
+    font-size: 1.8rem;
+  }
+}
+/* Botão final */
+.cta-final {
+  padding: 40px 0 60px;
+  text-align: center;
+  background: var(--fundo);
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--rosa);
+  color: #fff;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.cta-btn:hover {
+  background: #e87774;
+  transform: translateY(-2px);
+}

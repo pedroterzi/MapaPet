@@ -1,0 +1,20 @@
+/* base.css - Estilos compartilhados entre todas as páginas */
+:root{
+  --verde:#C6D43B;
+  --rosa:#F48B82;
+  --fundo:#FFF8E6;
+  --text:#25323D;
+  --stroke:#E7E8EC;
+  --muted:#6B7785;
+  --white:#ffffff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:var(--fundo);
+}
+

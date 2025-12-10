@@ -1,0 +1,140 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil do Pet - {{ pet.nome_pet }} | MapaPet</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/perfil_pet.css' %}">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span>🐾</span>
+      <span>MapaPet</span>
+    </div>
+    <nav>
+      <a href="{% url 'pagina_inicial' %}">Início</a>
+      <a href="{% url 'sobre' %}">Sobre</a>
+      <a href="{% url 'contato' %}">Contato</a>
+    </nav>
+  </header>
+
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="container">
+    <article class="perfil">
+
+      <!-- Imagem do pet -->
+      <div class="foto">
+        {% if pet.fotos.all %}
+          {% with foto_principal=pet.fotos.all|first %}
+            <img src="{{ foto_principal.imagem.url }}" alt="Foto de {{ pet.nome_pet }}">
+          {% endwith %}
+        {% else %}
+          <img src="https://via.placeholder.com/400x400?text=Sem+Foto" alt="Foto de {{ pet.nome_pet }}">
+        {% endif %}
+      </div>
+
+      <!-- Informações do pet -->
+      <div class="detalhes">
+        <section class="info-pet">
+          <h1>{{ pet.nome_pet }}</h1>
+          <p class="idade">{{ pet.idade }} · {{ pet.porte }} · {{ pet.sexo }}</p>
+          <p class="temperamento"><strong>Temperamento:</strong> {{ pet.temperamento|default:"Não informado" }}</p>
+          <p class="localizacao"><strong>Localização:</strong> {% if pet.localizacao %}{{ pet.get_localizacao_display }}{% else %}Não informado{% endif %}</p>
+          <p class="raca"><strong>Raça:</strong> {{ pet.raca }}</p>
+
+          <section class="saude">
+            <h2>Histórico de saúde</h2>
+            <ul>
+              <li>Vacinado: {{ pet.vacinado }}</li>
+              <li>Castrado: {{ pet.castrado }}</li>
+              <li>Vermifugado: {{ pet.vermifugado }}</li>
+            </ul>
+          </section>
+
+          <section class="sobre">
+            <h2>Sobre o {{ pet.nome_pet }}</h2>
+            <p>{{ pet.descricao|default:"Sem descrição disponível." }}</p>
+          </section>
+
+          <div class="acoes">
+            <a href="{% url 'pagina_inicial' %}" class="botao2">Voltar</a>
+            {% if is_owner %}
+              <a href="{% url 'deletar_pet' pet.id %}" class="botao-excluir" onclick="return confirm('Tem certeza que deseja excluir {{ pet.nome_pet }}? Esta ação não pode ser desfeita.');">Excluir Pet</a>
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- Formulário de contato (apenas se não for o dono) -->
+        {% if not is_owner %}
+        <div class="form-contato">
+          <h3>Interessado em adotar?</h3>
+          <p>Preencha o formulário abaixo para entrar em contato com o responsável pelo pet.</p>
+          
+          {% if form.errors %}
+            <div class="alert alert-error" style="background-color: #f8d7da; color: #721c24; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+              <strong>Erro:</strong> Por favor, corrija os erros abaixo.
+              <ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li>{{ field.label }}: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          
+          <form method="POST">
+            {% csrf_token %}
+            
+            <label for="id_nome_interessado">Nome completo *</label>
+            {{ form.nome_interessado }}
+            {% if form.nome_interessado.errors %}
+              <div class="field-error">{{ form.nome_interessado.errors }}</div>
+            {% endif %}
+            
+            <label for="id_email_interessado">E-mail *</label>
+            {{ form.email_interessado }}
+            {% if form.email_interessado.errors %}
+              <div class="field-error">{{ form.email_interessado.errors }}</div>
+            {% endif %}
+            
+            <label for="id_telefone_interessado">Telefone (opcional)</label>
+            {{ form.telefone_interessado }}
+            {% if form.telefone_interessado.errors %}
+              <div class="field-error">{{ form.telefone_interessado.errors }}</div>
+            {% endif %}
+            
+            <label for="id_mensagem">Mensagem *</label>
+            {{ form.mensagem }}
+            {% if form.mensagem.errors %}
+              <div class="field-error">{{ form.mensagem.errors }}</div>
+            {% endif %}
+            
+            <button type="submit">Enviar Mensagem</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <small>MapaPet: encontre o amor perto de você</small>
+  </footer>
+</body>
+</html>
+
