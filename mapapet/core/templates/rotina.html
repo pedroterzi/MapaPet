@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapaPet | Dicas de Rotina</title>
+    <link rel="stylesheet" href="{% static 'rotina.css' %}" />
+
+</head>
+<body>
+ 
+    <!-- Header fixo no topo -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <img src="logo-mapapet.png" alt="MapaPet" class="logo-mapapet">
+            <span class="brand-name">MapaPet</span>
+        </div>
+
+        <nav class="topbar-right">
+            <a href="index.html" class="top-link">Home</a>
+            <a href="login.html" class="top-link login-link">Login</a>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="page-content">
+        <section class="page-header">
+            <h1 class="page-title">Dicas de Rotina</h1>
+            <p class="page-subtitle">
+                Pequenos hábitos diários que melhoram a vida do seu cão e deixam a adaptação mais fácil para vocês dois.
+            </p>
+        </section>
+
+        <!-- Bloco de cards -->
+        <section class="cards-grid">
+
+            <!-- Card 1: Horários -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Rotina</div>
+                    <h2 class="tip-title">Mantenha horários fixos</h2>
+                </div>
+                <p class="tip-text">
+                    Cachorros ficam mais calmos quando sabem o que esperar. Tente manter horários parecidos para
+                    alimentação, passeio e descanso. Isso reduz ansiedade, principalmente em cães recém-resgatados.
+                </p>
+                <ul class="tip-list">
+                    <li>Refeição 2x ao dia nos mesmos horários</li>
+                    <li>Passeio curto pela manhã e à noite</li>
+                    <li>Momento calmo depois do passeio (sem muita excitação)</li>
+                </ul>
+            </article>
+
+            <!-- Card 2: Enriquecimento -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-pink">Bem-estar</div>
+                    <h2 class="tip-title">Cansar a mente, não só o corpo</h2>
+                </div>
+                <p class="tip-text">
+                    Cão entediado destrói casa. Cão estimulado relaxa. Brinquedos de farejar, petiscos escondidos e
+                    comandos simples (“senta”, “fica”, “rola”) já contam como atividade mental.
+                </p>
+                <ul class="tip-list">
+                    <li>Use potes com furos para o pet descobrir o petisco</li>
+                    <li>Troque brinquedos a cada 2-3 dias para não enjoar</li>
+                    <li>5 minutos de treino básico já cansa muito</li>
+                </ul>
+            </article>
+
+            <!-- Card 3: Espaço seguro -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Adaptação</div>
+                    <h2 class="tip-title">Crie um “cantinho seguro”</h2>
+                </div>
+                <p class="tip-text">
+                    Tenha um lugar da casa que é dele: cama, cobertinha e água por perto. Ninguém mexe, ninguém força
+                    carinho. Isso ajuda muito cães tímidos ou medrosos.
+                </p>
+                <ul class="tip-list">
+                    <li>Nada de bronca se ele quiser se isolar</li>
+                    <li>Evitar barulho alto perto desse espaço</li>
+                    <li>Esse canto vira o “porto seguro” quando ele estiver nervoso</li>
+                </ul>
+            </article>
+
+            <!-- Card 4: Atenção à saúde -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-pink">Saúde diária</div>
+                    <h2 class="tip-title">Observe sinais todo dia</h2>
+                </div>
+                <p class="tip-text">
+                    Você não precisa ser veterinário. Só olhar mudanças bruscas: não quis comer, ficou mole demais,
+                    cocô diferente, coçando sem parar. Isso pode indicar estresse ou alguma dor.
+                </p>
+                <ul class="tip-list">
+                    <li>Anota o que parecer estranho</li>
+                    <li>Se durar mais de 24h, fala com a ONG / vet</li>
+                    <li>Peça histórico de saúde quando adotar</li>
+                </ul>
+            </article>
+
+            <!-- Card 5: Socialização -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Convivência</div>
+                    <h2 class="tip-title">Introdução a novas pessoas</h2>
+                </div>
+                <p class="tip-text">
+                    Não joga o cachorro no meio de 10 pessoas logo no primeiro dia. Vai devagar. Cheiro primeiro,
+                    aproximação lenta, carinho só quando ele procurar você.
+                </p>
+                <ul class="tip-list">
+                    <li>Evite barulho e invasão no começo</li>
+                    <li>Recompense quando ele estiver calmo e curioso</li>
+                    <li>Não force colo/passeio se ele estiver com medo</li>
+                </ul>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="foot-note">
+            MapaPet — conectando ONGs e adotantes com responsabilidade 💚
+        </p>
+    </footer>
+
+</body>
+</html>

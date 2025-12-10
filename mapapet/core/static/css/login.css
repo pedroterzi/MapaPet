@@ -1,0 +1,157 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFF8E6;  
+    margin: 0;
+    padding: 0;
+    color: #333;
+    text-align: center;
+  }
+  
+  
+  
+  
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: white;
+    padding: 15px 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  
+  
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  
+  
+  
+  .logo img {
+    width: 35px;
+    height: 35px;
+  }
+  
+  
+  
+  
+  .logo h1 {
+    font-size: 1.5em;
+    color: #2b2b2b;
+  }
+  
+  
+  
+  
+  .login-container {
+    background-color: white;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  
+  
+  
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  
+  
+  
+  .login-form label {
+    text-align: left;
+    font-weight: 500;
+  }
+  
+  
+  
+  
+  .login-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+  }
+  
+  
+  
+  
+  .login-form input:focus {
+    outline: none;
+    border-color: #F48B82;
+  }
+  
+  
+  .btn-login,
+  .btn-cadastro {
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    color: white;
+  }
+  
+  
+  .btn-login {
+    background-color: #F48B82;
+  }
+  
+  
+  .btn-login:hover {
+    opacity: 0.9;
+  }
+  
+  
+  
+  
+  .btn-cadastro {
+    background-color: #C6D43B;
+  }
+  
+  
+  .btn-cadastro:hover {
+    opacity: 0.9;
+  }
+  
+  
+  .btn-voltar {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #2b2b2b;      
+    font-weight: 300;      
+    background: transparent;
+    border: 1px solid #2b2b2b;
+    padding: 8px 16px;    
+    border-radius: 4px;  
+    cursor: pointer;
+    font-size: 0.95em;    
+  }
+  
+  
+  .btn-voltar:hover {
+    background: rgba(43, 43, 43, 0.1);
+  }
+  
+  
+  .rodapé {
+    text-align: center;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #ddd;
+    color: #666;
+    margin-top: 40px;
+  }
+  

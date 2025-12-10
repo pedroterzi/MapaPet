@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pets | MapaPet</title>
+    <link rel="stylesheet" href="{% static 'meus_pets.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{% static 'logo.png' %}" alt="Logo MapaPet">
+        <h1>MapaPet</h1>
+    </div>
+
+    <div class="botoes-topo">
+        <a href="{% url 'conta_logada' %}" class="btn-verde">Voltar</a>
+    </div>
+</header>
+
+<main>
+    <h2>Meus Pets</h2>
+    <p>Veja os pets que você cadastrou.</p>
+
+    <section class="lista-pets">
+        {% for pet in pets %}
+        <div class="card-pet">
+            <h3>{{ pet.nome }}</h3>
+            <p><strong>Espécie:</strong> {{ pet.especie }}</p>
+            <p><strong>Idade:</strong> {{ pet.idade }}</p>
+            <p class="descricao">{{ pet.descricao }}</p>
+
+            <button class="btn-rosa">Editar</button>
+        </div>
+        {% empty %}
+        <p>Nenhum pet cadastrado ainda.</p>
+        {% endfor %}
+    </section>
+</main>
+
+<footer class="rodape">
+    <small>MapaPet — conectando lares ao amor</small>
+</footer>
+
+</body>
+</html>

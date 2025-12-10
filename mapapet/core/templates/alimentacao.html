@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapaPet | Alimentação Adequada</title>
+    <link rel="stylesheet" href="{% static 'alimentacao.css' %}" />
+</head>
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <img src="../static/logo-mapapet.png" alt="MapaPet" class="logo-mapapet">
+            <span class="brand-name">MapaPet</span>
+        </div>
+
+        <nav class="topbar-right">
+            <a href="index.html" class="top-link">Home</a>
+            <a href="login.html" class="top-link login-link">Login</a>
+        </nav>
+    </header>
+
+    <!-- Conteúdo -->
+    <main class="page-content">
+       <section class="page-header">
+    <h1 class="page-title">Alimentação Adequada</h1>
+
+    {% if texto %}
+        <p class="page-subtitle">
+            {{ texto.conteudo|linebreaksbr }}
+        </p>
+    {% else %}
+        <p class="page-subtitle">
+            Como alimentar bem, sem exagero e sem improviso perigoso. O objetivo é saúde e adaptação tranquila.
+        </p>
+    {% endif %}
+</section>
+
+        <section class="cards-grid">
+
+            <!-- Card 1: Tipo de ração -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Base diária</div>
+                    <h2 class="tip-title">Ração de boa qualidade</h2>
+                </div>
+                <p class="tip-text">
+                    Evita dar resto de comida humana pro cachorro “por pena”. Temperos, sal e gordura fazem mal.
+                    A ração balanceada já tem proteína, gordura e micronutriente no nível certo.
+                </p>
+                <ul class="tip-list">
+                    <li>Prefira ração indicada pela ONG ou pelo veterinário</li>
+                    <li>Não troque de uma vez: misture a nova com a antiga por alguns dias</li>
+                    <li>Água limpa sempre disponível</li>
+                </ul>
+            </article>
+
+            <!-- Card 2: Quantidade -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-pink">Quantidade</div>
+                    <h2 class="tip-title">Não é “quanto ele quiser”</h2>
+                </div>
+                <p class="tip-text">
+                    Excesso constante vira sobrepeso rápido, principalmente em cachorro resgatado que não tinha rotina.
+                    Cada ração já indica gramas por dia de acordo com o peso.
+                </p>
+                <ul class="tip-list">
+                    <li>Divida em 2 refeições (manhã / noite)</li>
+                    <li>Use um pote medidor em vez de “olhômetro”</li>
+                    <li>Se ele parece com MUITA fome, pode ser ansiedade, não fome real</li>
+                </ul>
+            </article>
+
+            <!-- Card 3: Petiscos -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Recompensa</div>
+                    <h2 class="tip-title">Petisco é ferramenta, não lanche</h2>
+                </div>
+                <p class="tip-text">
+                    Petisco é ótimo pra treino (“senta”, “fica”, aproximação com visitas),
+                    mas não pode virar substituto da refeição.
+                </p>
+                <ul class="tip-list">
+                    <li>Dê pedacinhos pequenos, não a embalagem toda</li>
+                    <li>Use só em momentos de reforço positivo</li>
+                    <li>Evite petiscos muito gordurosos no começo</li>
+                </ul>
+            </article>
+
+            <!-- Card 4: Alimentos proibidos -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-pink">Cuidado</div>
+                    <h2 class="tip-title">Coisas que parecem “inofensivas” mas fazem mal</h2>
+                </div>
+                <p class="tip-text">
+                    Alguns alimentos comuns pra gente são tóxicos pra cachorro e podem causar vômito,
+                    diarreia, ou até coisa séria tipo convulsão.
+                </p>
+                <ul class="tip-list">
+                    <li>Chocolate, uva, cebola, alho</li>
+                    <li>Ossos cozidos (podem lascar e cortar por dentro)</li>
+                    <li>Bebida alcoólica, óbvio, nem de brincadeira</li>
+                </ul>
+            </article>
+
+            <!-- Card 5: Mudança de ambiente -->
+            <article class="tip-card">
+                <div class="tip-card-header">
+                    <div class="pill pill-green">Adaptação</div>
+                    <h2 class="tip-title">Chegou agora? Vai devagar</h2>
+                </div>
+                <p class="tip-text">
+                    Primeiro dia na casa nova = estresse absurdo. Alguns cães nem comem no começo. Não força.
+                    Deixa o pote lá, acessível, e ofereça calma.
+                </p>
+                <ul class="tip-list">
+                    <li>Não mete bronca se ele não comer na hora</li>
+                    <li>Evita mudar ração justamente no primeiro dia</li>
+                    <li>Se ele não comer nada por 24h, avisa a ONG / vet</li>
+                </ul>
+            </article>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="foot-note">
+            MapaPet — conectando ONGs e adotantes com responsabilidade 💚
+        </p>
+    </footer>
+
+</body>
+</html>

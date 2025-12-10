@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Realizado com Sucesso - MapaPet</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'cadastro.css' %}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'MapaPet_logo.png' %}" alt="Logo MapaPet">
+            <h1>MapaPet</h1>
+        </div>
+    </header>
+
+    <main>
+        <h2>Cadastro realizado com sucesso!</h2>
+        <p>Agora você pode fazer login no sistema.</p>
+        <a href="{% url 'login' %}" class="btn-login">Ir para o Login</a>
+    </main>
+
+    <footer class="rodapé">
+        <small>MapaPet: encontre o amor perto de você</small>
+    </footer>
+</body>
+</html>
